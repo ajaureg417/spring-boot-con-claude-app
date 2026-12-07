@@ -25,6 +25,8 @@ class IndexControllerTest {
 
 	private static final String URL = "/api/v1/hello";
 
+	private static final String URL_USER = "/api/v1/user";
+
 	@Autowired
 	private MockMvc mockMvc;
 
@@ -66,6 +68,41 @@ class IndexControllerTest {
 	void rutaInexistente() throws Exception {
 		mockMvc.perform(get("/api/v1/no-existe"))
 				.andExpect(status().isNotFound());
+	}
+
+	@Test
+	@DisplayName("GET /user devuelve nombre, apellido y email del usuario")
+	void handlerDevuelveDatosDelUsuario() throws Exception {
+		mockMvc.perform(get(URL_USER)
+						.param("nombre", "Alexis")
+						.param("apellido", "Jauregui")
+						.param("email", "alexis@example.com"))
+				.andExpect(status().isOk())
+				.andExpect(content().contentType(MediaType.APPLICATION_JSON))
+				.andExpect(jsonPath("$.nombre").value("Alexis"))
+				.andExpect(jsonPath("$.apellido").value("Jauregui"))
+				.andExpect(jsonPath("$.email").value("alexis@example.com"))
+				.andExpect(jsonPath("$.timestamp").exists());
+	}
+
+	@Test
+	@DisplayName("GET /user sin un parametro obligatorio devuelve 400")
+	void handlerSinParametroObligatorio() throws Exception {
+		mockMvc.perform(get(URL_USER)
+						.param("nombre", "Alexis")
+						.param("apellido", "Jauregui"))
+				.andExpect(status().isBadRequest());
+	}
+
+	@Test
+	@DisplayName("GET /user solo produce JSON: si el cliente pide XML responde 406")
+	void handlerSoloProduceJson() throws Exception {
+		mockMvc.perform(get(URL_USER)
+						.param("nombre", "Alexis")
+						.param("apellido", "Jauregui")
+						.param("email", "alexis@example.com")
+						.accept(MediaType.APPLICATION_XML))
+				.andExpect(status().isNotAcceptable());
 	}
 
 }
