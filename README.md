@@ -51,16 +51,16 @@ java -jar target/1-spring-app-0.0.1-SNAPSHOT.jar
 
 ## Endpoints
 
-| URL | Descripción |
-|---|---|
-| http://localhost:8080/api/v1/hello?name=Mundo | Endpoint de ejemplo que devuelve un saludo |
-| http://localhost:8080/swagger-ui/index.html | Swagger UI: documentación y pruebas de la API |
-| http://localhost:8080/v3/api-docs | Especificación OpenAPI en JSON |
-| http://localhost:8080/actuator/health | Estado de la aplicación |
-| http://localhost:8080/actuator/info | Información de la aplicación |
-| http://localhost:8080/actuator/mappings | Rutas registradas |
+### API REST (`/api/v1`)
 
-Ejemplo de respuesta de `/api/v1/hello?name=Alexis`:
+| Método | Ruta | Parámetros | Descripción |
+|---|---|---|---|
+| GET | `/api/v1/hello` | `name` (opcional, por defecto `Mundo`) | Devuelve un saludo con la fecha y hora |
+| GET | `/api/v1/user` | `nombre`, `apellido`, `email` (obligatorios) | Devuelve los datos del usuario. Responde siempre `application/json` con status 200; si falta un parámetro responde 400 |
+
+Los campos del JSON siempre salen en el mismo orden, el que se muestra en los ejemplos.
+
+`GET /api/v1/hello?name=Alexis`
 
 ```json
 {
@@ -68,6 +68,27 @@ Ejemplo de respuesta de `/api/v1/hello?name=Alexis`:
   "timestamp": "2026-12-06T11:18:04.354067"
 }
 ```
+
+`GET /api/v1/user?nombre=Alexis&apellido=Jauregui&email=alexis@example.com`
+
+```json
+{
+  "nombre": "Alexis",
+  "apellido": "Jauregui",
+  "email": "alexis@example.com",
+  "timestamp": "2026-12-07T10:15:30.123456"
+}
+```
+
+### Documentación y monitoreo
+
+| URL | Descripción |
+|---|---|
+| http://localhost:8080/swagger-ui/index.html | Swagger UI: documentación y pruebas de la API |
+| http://localhost:8080/v3/api-docs | Especificación OpenAPI en JSON |
+| http://localhost:8080/actuator/health | Estado de la aplicación |
+| http://localhost:8080/actuator/info | Información de la aplicación |
+| http://localhost:8080/actuator/mappings | Rutas registradas |
 
 ## Estructura del proyecto
 

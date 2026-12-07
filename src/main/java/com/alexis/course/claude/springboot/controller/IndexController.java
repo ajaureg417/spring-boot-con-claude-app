@@ -4,6 +4,7 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import java.time.LocalDateTime;
+import java.util.LinkedHashMap;
 import java.util.Map;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
@@ -22,9 +23,11 @@ public class IndexController {
 	@Operation(summary = "Saludo", description = "Devuelve un saludo con la fecha y hora actual")
 	public Map<String, Object> hello(
 			@Parameter(description = "Nombre a saludar") @RequestParam(defaultValue = "Mundo") String name) {
-		return Map.of(
-				"message", "Hola, " + name + "!",
-				"timestamp", LocalDateTime.now().toString());
+		// LinkedHashMap conserva el orden de insercion, asi el JSON siempre sale en este orden
+		Map<String, Object> body = new LinkedHashMap<>();
+		body.put("message", "Hola, " + name + "!");
+		body.put("timestamp", LocalDateTime.now().toString());
+		return body;
 	}
 
 	@GetMapping(value = "/user", produces = MediaType.APPLICATION_JSON_VALUE)
@@ -34,11 +37,12 @@ public class IndexController {
 			@Parameter(description = "Nombre del usuario") @RequestParam String nombre,
 			@Parameter(description = "Apellido del usuario") @RequestParam String apellido,
 			@Parameter(description = "Email del usuario") @RequestParam String email) {
-		return Map.of(
-				"nombre", nombre,
-				"apellido", apellido,
-				"email", email,
-				"timestamp", LocalDateTime.now().toString());
+		Map<String, Object> body = new LinkedHashMap<>();
+		body.put("nombre", nombre);
+		body.put("apellido", apellido);
+		body.put("email", email);
+		body.put("timestamp", LocalDateTime.now().toString());
+		return body;
 	}
 
 }

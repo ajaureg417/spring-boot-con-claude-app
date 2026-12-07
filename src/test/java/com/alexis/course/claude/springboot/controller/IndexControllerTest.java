@@ -105,4 +105,25 @@ class IndexControllerTest {
 				.andExpect(status().isNotAcceptable());
 	}
 
+	@Test
+	@DisplayName("GET /hello devuelve los campos en orden: message, timestamp")
+	void helloRespetaElOrdenDeLosCampos() throws Exception {
+		mockMvc.perform(get(URL))
+				.andExpect(status().isOk())
+				.andExpect(content().string(matchesPattern(
+						"^\\{\"message\":.*,\"timestamp\":.*}$")));
+	}
+
+	@Test
+	@DisplayName("GET /user devuelve los campos en orden: nombre, apellido, email, timestamp")
+	void userRespetaElOrdenDeLosCampos() throws Exception {
+		mockMvc.perform(get(URL_USER)
+						.param("nombre", "Alexis")
+						.param("apellido", "Jauregui")
+						.param("email", "alexis@example.com"))
+				.andExpect(status().isOk())
+				.andExpect(content().string(matchesPattern(
+						"^\\{\"nombre\":.*,\"apellido\":.*,\"email\":.*,\"timestamp\":.*}$")));
+	}
+
 }
