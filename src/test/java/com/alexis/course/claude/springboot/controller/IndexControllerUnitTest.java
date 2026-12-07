@@ -8,6 +8,9 @@ import com.alexis.course.claude.springboot.models.UserDTO;
 import java.util.Map;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
 
 /**
  * Pruebas unitarias de {@link IndexController}: llaman a los metodos directamente,
@@ -76,6 +79,22 @@ class IndexControllerUnitTest {
 		assertThat(dto.message()).isEqualTo("Datos del usuario obtenidos correctamente");
 		assertThat(dto.timestamp()).isNotBlank();
 		assertThat(dto.user()).isEqualTo(new UserDTO("Alexis", "Jauregui", "alexis@example.com"));
+	}
+
+	@Test
+	@DisplayName("handlerResponseEntity devuelve un ResponseEntity con status 200, JSON y un MessageDTO")
+	void handlerResponseEntityDevuelveResponseEntity() {
+		ResponseEntity<MessageDTO> response =
+				controller.handlerResponseEntity("Alexis", "Jauregui", "alexis@example.com");
+
+		assertThat(response.getStatusCode()).isEqualTo(HttpStatus.OK);
+		assertThat(response.getHeaders().getContentType()).isEqualTo(MediaType.APPLICATION_JSON);
+
+		MessageDTO body = response.getBody();
+		assertThat(body).isNotNull();
+		assertThat(body.message()).isEqualTo("Datos del usuario obtenidos correctamente");
+		assertThat(body.timestamp()).isNotBlank();
+		assertThat(body.user()).isEqualTo(new UserDTO("Alexis", "Jauregui", "alexis@example.com"));
 	}
 
 }

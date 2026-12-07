@@ -12,6 +12,7 @@ import java.util.Map;
 import java.util.SequencedMap;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -69,6 +70,27 @@ public class IndexController {
 				"Datos del usuario obtenidos correctamente",
 				LocalDateTime.now().toString(),
 				user);
+	}
+
+	@GetMapping("/user-response")
+	@Operation(summary = "Datos del usuario (ResponseEntity)",
+			description = "Igual que /user-dto, pero devuelve un ResponseEntity<MessageDTO> que fija "
+					+ "el status y el content type desde el codigo")
+	public ResponseEntity<MessageDTO> handlerResponseEntity(
+			@Parameter(description = "Nombre del usuario") @RequestParam String nombre,
+			@Parameter(description = "Apellido del usuario") @RequestParam String apellido,
+			@Parameter(description = "Email del usuario") @RequestParam String email) {
+		UserDTO user = new UserDTO(nombre, apellido, email);
+		MessageDTO body = new MessageDTO(
+				"Datos del usuario obtenidos correctamente",
+				LocalDateTime.now().toString(),
+				user);
+
+		// Status y content type definidos de forma programatica con ResponseEntity
+		return ResponseEntity
+				.status(HttpStatus.OK)
+				.contentType(MediaType.APPLICATION_JSON)
+				.body(body);
 	}
 
 }

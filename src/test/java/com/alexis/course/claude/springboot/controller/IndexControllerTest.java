@@ -29,6 +29,8 @@ class IndexControllerTest {
 
 	private static final String URL_USER_DTO = "/api/v1/user-dto";
 
+	private static final String URL_USER_RESPONSE = "/api/v1/user-response";
+
 	@Autowired
 	private MockMvc mockMvc;
 
@@ -203,6 +205,44 @@ class IndexControllerTest {
 						.param("email", "alexis@example.com")
 						.accept(MediaType.APPLICATION_XML))
 				.andExpect(status().isNotAcceptable());
+	}
+
+	@Test
+	@DisplayName("GET /user-response devuelve 200, JSON, message, timestamp y el UserDTO en 'user'")
+	void userResponseDevuelveDatosDelUsuario() throws Exception {
+		mockMvc.perform(get(URL_USER_RESPONSE)
+						.param("nombre", "Alexis")
+						.param("apellido", "Jauregui")
+						.param("email", "alexis@example.com"))
+				.andExpect(status().isOk())
+				.andExpect(content().contentType(MediaType.APPLICATION_JSON))
+				.andExpect(jsonPath("$.message").value("Datos del usuario obtenidos correctamente"))
+				.andExpect(jsonPath("$.timestamp").exists())
+				.andExpect(jsonPath("$.user.nombre").value("Alexis"))
+				.andExpect(jsonPath("$.user.apellido").value("Jauregui"))
+				.andExpect(jsonPath("$.user.email").value("alexis@example.com"));
+	}
+
+	@Test
+	@DisplayName("GET /user-response devuelve los campos en orden: message, timestamp, user{nombre, apellido, email}")
+	void userResponseRespetaElOrdenDeLosCampos() throws Exception {
+		mockMvc.perform(get(URL_USER_RESPONSE)
+						.param("nombre", "Alexis")
+						.param("apellido", "Jauregui")
+						.param("email", "alexis@example.com"))
+				.andExpect(status().isOk())
+				.andExpect(content().string(matchesPattern(
+						"^\\{\"message\":.*,\"timestamp\":.*,"
+								+ "\"user\":\\{\"nombre\":.*,\"apellido\":.*,\"email\":.*}}$")));
+	}
+
+	@Test
+	@DisplayName("GET /user-response sin un parametro obligatorio devuelve 400")
+	void userResponseSinParametroObligatorio() throws Exception {
+		mockMvc.perform(get(URL_USER_RESPONSE)
+						.param("nombre", "Alexis")
+						.param("apellido", "Jauregui"))
+				.andExpect(status().isBadRequest());
 	}
 
 }
