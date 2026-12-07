@@ -160,6 +160,19 @@ class IndexControllerTest {
 	}
 
 	@Test
+	@DisplayName("GET /user-dto no deja los datos del usuario en el nivel superior del JSON")
+	void userDtoNoDejaDatosDelUsuarioEnElNivelSuperior() throws Exception {
+		mockMvc.perform(get(URL_USER_DTO)
+						.param("nombre", "Alexis")
+						.param("apellido", "Jauregui")
+						.param("email", "alexis@example.com"))
+				.andExpect(status().isOk())
+				.andExpect(jsonPath("$.nombre").doesNotExist())
+				.andExpect(jsonPath("$.apellido").doesNotExist())
+				.andExpect(jsonPath("$.email").doesNotExist());
+	}
+
+	@Test
 	@DisplayName("GET /user-dto devuelve los campos en orden: message, timestamp, user{nombre, apellido, email}")
 	void userDtoRespetaElOrdenDeLosCampos() throws Exception {
 		mockMvc.perform(get(URL_USER_DTO)
