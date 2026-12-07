@@ -23,7 +23,7 @@ import org.springframework.test.web.servlet.MockMvc;
 @WebMvcTest(IndexController.class)
 class IndexControllerTest {
 
-	private static final String URL = "/api/hello";
+	private static final String URL = "/api/v1/hello";
 
 	@Autowired
 	private MockMvc mockMvc;
@@ -64,7 +64,7 @@ class IndexControllerTest {
 	@Test
 	@DisplayName("Una ruta inexistente devuelve 404")
 	void rutaInexistente() throws Exception {
-		mockMvc.perform(get("/api/no-existe"))
+		mockMvc.perform(get("/api/v1/no-existe"))
 				.andExpect(status().isNotFound());
 	}
 

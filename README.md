@@ -53,14 +53,14 @@ java -jar target/1-spring-app-0.0.1-SNAPSHOT.jar
 
 | URL | Descripción |
 |---|---|
-| http://localhost:8080/api/hello?name=Mundo | Endpoint de ejemplo que devuelve un saludo |
+| http://localhost:8080/api/v1/hello?name=Mundo | Endpoint de ejemplo que devuelve un saludo |
 | http://localhost:8080/swagger-ui/index.html | Swagger UI: documentación y pruebas de la API |
 | http://localhost:8080/v3/api-docs | Especificación OpenAPI en JSON |
 | http://localhost:8080/actuator/health | Estado de la aplicación |
 | http://localhost:8080/actuator/info | Información de la aplicación |
 | http://localhost:8080/actuator/mappings | Rutas registradas |
 
-Ejemplo de respuesta de `/api/hello?name=Alexis`:
+Ejemplo de respuesta de `/api/v1/hello?name=Alexis`:
 
 ```json
 {
