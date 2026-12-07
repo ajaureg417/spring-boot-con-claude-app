@@ -2,6 +2,10 @@ package com.alexis.course.claude.springboot.models;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import java.lang.reflect.Field;
+import java.lang.reflect.Method;
+import java.lang.reflect.Modifier;
+import java.util.Arrays;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -11,26 +15,28 @@ import org.junit.jupiter.api.Test;
 class UserDTOTest {
 
 	@Test
-	@DisplayName("El constructor con argumentos asigna nombre, apellido y email")
+	@DisplayName("El constructor asigna nombre, apellido y email")
 	void constructorAsignaLosAtributos() {
 		UserDTO user = new UserDTO("Alexis", "Jauregui", "alexis@example.com");
 
-		assertThat(user.getNombre()).isEqualTo("Alexis");
-		assertThat(user.getApellido()).isEqualTo("Jauregui");
-		assertThat(user.getEmail()).isEqualTo("alexis@example.com");
+		assertThat(user.nombre()).isEqualTo("Alexis");
+		assertThat(user.apellido()).isEqualTo("Jauregui");
+		assertThat(user.email()).isEqualTo("alexis@example.com");
 	}
 
 	@Test
-	@DisplayName("Los setters modifican los atributos")
-	void settersModificanLosAtributos() {
-		UserDTO user = new UserDTO();
-		user.setNombre("Ana");
-		user.setApellido("Perez");
-		user.setEmail("ana@example.com");
+	@DisplayName("Es inmutable: es un record, sus campos son final y no tiene setters")
+	void esInmutable() {
+		assertThat(UserDTO.class.isRecord()).isTrue();
 
-		assertThat(user.getNombre()).isEqualTo("Ana");
-		assertThat(user.getApellido()).isEqualTo("Perez");
-		assertThat(user.getEmail()).isEqualTo("ana@example.com");
+		for (Field field : UserDTO.class.getDeclaredFields()) {
+			assertThat(Modifier.isFinal(field.getModifiers()))
+					.as("el campo %s debe ser final", field.getName())
+					.isTrue();
+		}
+
+		assertThat(Arrays.stream(UserDTO.class.getMethods()).map(Method::getName))
+				.noneMatch(name -> name.startsWith("set"));
 	}
 
 	@Test
@@ -50,7 +56,7 @@ class UserDTOTest {
 		UserDTO user = new UserDTO("Alexis", "Jauregui", "alexis@example.com");
 
 		assertThat(user.toString())
-				.isEqualTo("UserDTO{nombre='Alexis', apellido='Jauregui', email='alexis@example.com'}");
+				.isEqualTo("UserDTO[nombre=Alexis, apellido=Jauregui, email=alexis@example.com]");
 	}
 
 }
