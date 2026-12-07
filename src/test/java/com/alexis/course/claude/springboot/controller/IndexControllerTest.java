@@ -71,7 +71,7 @@ class IndexControllerTest {
 	}
 
 	@Test
-	@DisplayName("GET /user devuelve nombre, apellido y email del usuario")
+	@DisplayName("GET /user devuelve message, timestamp y los datos del usuario anidados en 'user'")
 	void handlerDevuelveDatosDelUsuario() throws Exception {
 		mockMvc.perform(get(URL_USER)
 						.param("nombre", "Alexis")
@@ -79,10 +79,24 @@ class IndexControllerTest {
 						.param("email", "alexis@example.com"))
 				.andExpect(status().isOk())
 				.andExpect(content().contentType(MediaType.APPLICATION_JSON))
-				.andExpect(jsonPath("$.nombre").value("Alexis"))
-				.andExpect(jsonPath("$.apellido").value("Jauregui"))
-				.andExpect(jsonPath("$.email").value("alexis@example.com"))
-				.andExpect(jsonPath("$.timestamp").exists());
+				.andExpect(jsonPath("$.message").value("Datos del usuario obtenidos correctamente"))
+				.andExpect(jsonPath("$.timestamp").exists())
+				.andExpect(jsonPath("$.user.nombre").value("Alexis"))
+				.andExpect(jsonPath("$.user.apellido").value("Jauregui"))
+				.andExpect(jsonPath("$.user.email").value("alexis@example.com"));
+	}
+
+	@Test
+	@DisplayName("GET /user no deja los datos del usuario en el nivel superior del JSON")
+	void handlerNoDejaDatosDelUsuarioEnElNivelSuperior() throws Exception {
+		mockMvc.perform(get(URL_USER)
+						.param("nombre", "Alexis")
+						.param("apellido", "Jauregui")
+						.param("email", "alexis@example.com"))
+				.andExpect(status().isOk())
+				.andExpect(jsonPath("$.nombre").doesNotExist())
+				.andExpect(jsonPath("$.apellido").doesNotExist())
+				.andExpect(jsonPath("$.email").doesNotExist());
 	}
 
 	@Test
@@ -115,7 +129,7 @@ class IndexControllerTest {
 	}
 
 	@Test
-	@DisplayName("GET /user devuelve los campos en orden: nombre, apellido, email, timestamp")
+	@DisplayName("GET /user devuelve los campos en orden: message, timestamp, user{nombre, apellido, email}")
 	void userRespetaElOrdenDeLosCampos() throws Exception {
 		mockMvc.perform(get(URL_USER)
 						.param("nombre", "Alexis")
@@ -123,7 +137,8 @@ class IndexControllerTest {
 						.param("email", "alexis@example.com"))
 				.andExpect(status().isOk())
 				.andExpect(content().string(matchesPattern(
-						"^\\{\"nombre\":.*,\"apellido\":.*,\"email\":.*,\"timestamp\":.*}$")));
+						"^\\{\"message\":.*,\"timestamp\":.*,"
+								+ "\"user\":\\{\"nombre\":.*,\"apellido\":.*,\"email\":.*}}$")));
 	}
 
 }

@@ -1,5 +1,6 @@
 package com.alexis.course.claude.springboot.controller;
 
+import com.alexis.course.claude.springboot.models.User;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -32,16 +33,16 @@ public class IndexController {
 
 	@GetMapping(value = "/user", produces = MediaType.APPLICATION_JSON_VALUE)
 	@ResponseStatus(HttpStatus.OK)
-	@Operation(summary = "Datos del usuario", description = "Devuelve el nombre, apellido y email del usuario recibidos")
+	@Operation(summary = "Datos del usuario",
+			description = "Devuelve un mensaje, la fecha y hora, y los datos del usuario anidados en 'user'")
 	public Map<String, Object> handler(
 			@Parameter(description = "Nombre del usuario") @RequestParam String nombre,
 			@Parameter(description = "Apellido del usuario") @RequestParam String apellido,
 			@Parameter(description = "Email del usuario") @RequestParam String email) {
 		Map<String, Object> body = new LinkedHashMap<>();
-		body.put("nombre", nombre);
-		body.put("apellido", apellido);
-		body.put("email", email);
+		body.put("message", "Datos del usuario obtenidos correctamente");
 		body.put("timestamp", LocalDateTime.now().toString());
+		body.put("user", new User(nombre, apellido, email));
 		return body;
 	}
 
