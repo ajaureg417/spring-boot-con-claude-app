@@ -11,11 +11,11 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-@RequestMapping("/api/hello")
+@RequestMapping("/api/v1")
 @Tag(name = "Hello", description = "Endpoint de ejemplo")
-public class HelloController {
+public class IndexController {
 
-	@GetMapping
+	@GetMapping("/hello")
 	@Operation(summary = "Saludo", description = "Devuelve un saludo con la fecha y hora actual")
 	public Map<String, Object> hello(
 			@Parameter(description = "Nombre a saludar") @RequestParam(defaultValue = "Mundo") String name) {

@@ -31,7 +31,7 @@ Configuration is properties-only (`src/main/resources/application.properties`) a
 
 - **SpringDoc only documents `/api/**`** (`springdoc.paths-to-match`) within the base package — new REST controllers must be mapped under `/api/...` to appear in Swagger UI (`/swagger-ui.html` → `/swagger-ui/index.html`, spec at `/v3/api-docs`).
 - `config/OpenApiConfig` builds the `OpenAPI` bean from `app.openapi.title|description|version` properties; change API metadata there, not in code.
-- Controllers use `io.swagger.v3.oas.annotations` (`@Tag`, `@Operation`, `@Parameter`) for docs; `HelloController` (`GET /api/hello?name=`) is the reference example.
+- Controllers use `io.swagger.v3.oas.annotations` (`@Tag`, `@Operation`, `@Parameter`) for docs; `IndexController` (`GET /api/hello?name=`) is the reference example.
 - Actuator exposes `health, info, env, beans, mappings` under `/actuator`.
 - DevTools restart + LiveReload (port 35729) are enabled; static/templates changes don't trigger a restart.
 
