@@ -35,6 +35,12 @@ Configuration is properties-only (`src/main/resources/application.properties`) a
 - Actuator exposes `health, info, env, beans, mappings` under `/actuator`.
 - DevTools restart + LiveReload (port 35729) are enabled; static/templates changes don't trigger a restart.
 
+## Skills
+
+Project skills live in `.claude/skills/`:
+
+- **calculadora** (`.claude/skills/calculadora/SKILL.md`): whenever the user sends numbers separated by commas (e.g. `10, 5, 2`), use this skill — offer to add, subtract, multiply, divide or average them (left to right, in the given order) and show the full calculation with the result.
+
 ## Git
 
 Branch `main`, remote `origin` = `https://github.com/ajaureg417/spring-boot-con-claude-app.git`.
