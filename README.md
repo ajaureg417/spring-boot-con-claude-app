@@ -56,7 +56,8 @@ java -jar target/1-spring-app-0.0.1-SNAPSHOT.jar
 | Método | Ruta | Parámetros | Descripción |
 |---|---|---|---|
 | GET | `/api/v1/hello` | `name` (opcional, por defecto `Mundo`) | Devuelve un saludo con la fecha y hora |
-| GET | `/api/v1/user` | `nombre`, `apellido`, `email` (obligatorios) | Devuelve un mensaje, la fecha y hora, y los datos del usuario anidados en `user`. Responde siempre `application/json` con status 200; si falta un parámetro responde 400 |
+| GET | `/api/v1/user` | `nombre`, `apellido`, `email` (obligatorios) | Devuelve un mensaje, la fecha y hora, y los datos del usuario anidados en `user` (un `Map` inmutable). Responde siempre `application/json` con status 200; si falta un parámetro responde 400 |
+| GET | `/api/v1/user-dto` | `nombre`, `apellido`, `email` (obligatorios) | Igual que `/api/v1/user`, pero `user` se arma con la clase `UserDTO` del paquete `models`. Misma respuesta JSON |
 
 Los campos del JSON siempre salen en el mismo orden, el que se muestra en los ejemplos.
 

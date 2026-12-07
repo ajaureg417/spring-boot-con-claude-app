@@ -27,6 +27,8 @@ class IndexControllerTest {
 
 	private static final String URL_USER = "/api/v1/user";
 
+	private static final String URL_USER_DTO = "/api/v1/user-dto";
+
 	@Autowired
 	private MockMvc mockMvc;
 
@@ -139,6 +141,55 @@ class IndexControllerTest {
 				.andExpect(content().string(matchesPattern(
 						"^\\{\"message\":.*,\"timestamp\":.*,"
 								+ "\"user\":\\{\"nombre\":.*,\"apellido\":.*,\"email\":.*}}$")));
+	}
+
+	@Test
+	@DisplayName("GET /user-dto devuelve message, timestamp y el UserDTO anidado en 'user'")
+	void userDtoDevuelveDatosDelUsuario() throws Exception {
+		mockMvc.perform(get(URL_USER_DTO)
+						.param("nombre", "Alexis")
+						.param("apellido", "Jauregui")
+						.param("email", "alexis@example.com"))
+				.andExpect(status().isOk())
+				.andExpect(content().contentType(MediaType.APPLICATION_JSON))
+				.andExpect(jsonPath("$.message").value("Datos del usuario obtenidos correctamente"))
+				.andExpect(jsonPath("$.timestamp").exists())
+				.andExpect(jsonPath("$.user.nombre").value("Alexis"))
+				.andExpect(jsonPath("$.user.apellido").value("Jauregui"))
+				.andExpect(jsonPath("$.user.email").value("alexis@example.com"));
+	}
+
+	@Test
+	@DisplayName("GET /user-dto devuelve los campos en orden: message, timestamp, user{nombre, apellido, email}")
+	void userDtoRespetaElOrdenDeLosCampos() throws Exception {
+		mockMvc.perform(get(URL_USER_DTO)
+						.param("nombre", "Alexis")
+						.param("apellido", "Jauregui")
+						.param("email", "alexis@example.com"))
+				.andExpect(status().isOk())
+				.andExpect(content().string(matchesPattern(
+						"^\\{\"message\":.*,\"timestamp\":.*,"
+								+ "\"user\":\\{\"nombre\":.*,\"apellido\":.*,\"email\":.*}}$")));
+	}
+
+	@Test
+	@DisplayName("GET /user-dto sin un parametro obligatorio devuelve 400")
+	void userDtoSinParametroObligatorio() throws Exception {
+		mockMvc.perform(get(URL_USER_DTO)
+						.param("nombre", "Alexis")
+						.param("apellido", "Jauregui"))
+				.andExpect(status().isBadRequest());
+	}
+
+	@Test
+	@DisplayName("GET /user-dto solo produce JSON: si el cliente pide XML responde 406")
+	void userDtoSoloProduceJson() throws Exception {
+		mockMvc.perform(get(URL_USER_DTO)
+						.param("nombre", "Alexis")
+						.param("apellido", "Jauregui")
+						.param("email", "alexis@example.com")
+						.accept(MediaType.APPLICATION_XML))
+				.andExpect(status().isNotAcceptable());
 	}
 
 }

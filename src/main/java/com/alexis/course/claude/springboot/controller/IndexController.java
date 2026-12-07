@@ -1,5 +1,6 @@
 package com.alexis.course.claude.springboot.controller;
 
+import com.alexis.course.claude.springboot.models.UserDTO;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -46,6 +47,23 @@ public class IndexController {
 		userData.put("apellido", apellido);
 		userData.put("email", email);
 		Map<String, Object> user = Collections.unmodifiableSequencedMap(userData);
+
+		Map<String, Object> body = new LinkedHashMap<>();
+		body.put("message", "Datos del usuario obtenidos correctamente");
+		body.put("timestamp", LocalDateTime.now().toString());
+		body.put("user", user);
+		return body;
+	}
+
+	@GetMapping(value = "/user-dto", produces = MediaType.APPLICATION_JSON_VALUE)
+	@ResponseStatus(HttpStatus.OK)
+	@Operation(summary = "Datos del usuario (DTO)",
+			description = "Igual que /user, pero los datos del usuario se devuelven con la clase UserDTO")
+	public Map<String, Object> handlerDto(
+			@Parameter(description = "Nombre del usuario") @RequestParam String nombre,
+			@Parameter(description = "Apellido del usuario") @RequestParam String apellido,
+			@Parameter(description = "Email del usuario") @RequestParam String email) {
+		UserDTO user = new UserDTO(nombre, apellido, email);
 
 		Map<String, Object> body = new LinkedHashMap<>();
 		body.put("message", "Datos del usuario obtenidos correctamente");
