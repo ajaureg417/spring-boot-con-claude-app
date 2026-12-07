@@ -51,12 +51,30 @@ class UserDTOTest {
 	}
 
 	@Test
-	@DisplayName("toString incluye los tres atributos")
-	void toStringIncluyeLosAtributos() {
+	@DisplayName("toString devuelve un JSON con los tres atributos en orden")
+	void toStringDevuelveJson() {
 		UserDTO user = new UserDTO("Alexis", "Jauregui", "alexis@example.com");
 
 		assertThat(user.toString())
-				.isEqualTo("UserDTO[nombre=Alexis, apellido=Jauregui, email=alexis@example.com]");
+				.isEqualTo("{\"nombre\":\"Alexis\",\"apellido\":\"Jauregui\",\"email\":\"alexis@example.com\"}");
+	}
+
+	@Test
+	@DisplayName("toString escapa las comillas para que el JSON siga siendo valido")
+	void toStringEscapaCaracteresEspeciales() {
+		UserDTO user = new UserDTO("Juan \"Pepe\"", "O'Neil", "juan@example.com");
+
+		assertThat(user.toString())
+				.isEqualTo("{\"nombre\":\"Juan \\\"Pepe\\\"\",\"apellido\":\"O'Neil\",\"email\":\"juan@example.com\"}");
+	}
+
+	@Test
+	@DisplayName("toString con valores nulos los escribe como null")
+	void toStringConNulos() {
+		UserDTO user = new UserDTO("Alexis", null, null);
+
+		assertThat(user.toString())
+				.isEqualTo("{\"nombre\":\"Alexis\",\"apellido\":null,\"email\":null}");
 	}
 
 }

@@ -53,4 +53,23 @@ class MessageDTOTest {
 		assertThat(a).isNotEqualTo(c);
 	}
 
+	@Test
+	@DisplayName("toString devuelve un JSON con message, timestamp y el user anidado, en orden")
+	void toStringDevuelveJson() {
+		MessageDTO dto = new MessageDTO("Datos del usuario", "2026-12-07T10:15:30", user);
+
+		assertThat(dto.toString()).isEqualTo(
+				"{\"message\":\"Datos del usuario\",\"timestamp\":\"2026-12-07T10:15:30\","
+						+ "\"user\":{\"nombre\":\"Alexis\",\"apellido\":\"Jauregui\",\"email\":\"alexis@example.com\"}}");
+	}
+
+	@Test
+	@DisplayName("toString con user nulo lo escribe como null")
+	void toStringConUserNulo() {
+		MessageDTO dto = new MessageDTO("Datos del usuario", "2026-12-07T10:15:30", null);
+
+		assertThat(dto.toString()).isEqualTo(
+				"{\"message\":\"Datos del usuario\",\"timestamp\":\"2026-12-07T10:15:30\",\"user\":null}");
+	}
+
 }

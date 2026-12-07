@@ -25,7 +25,7 @@ The machine has both Oracle JDK 21 (`C:\Program Files\Common Files\Oracle\Java\j
 
 ## Architecture
 
-Base package `com.alexis.course.claude.springboot`, layered by package: `controller` (REST), `services`, `repositories`, `entities`, `models` (DTOs), `config`. `services`, `repositories` and `entities` currently hold only `package-info.java` placeholders; `models` has `UserDTO` and `MessageDTO`, immutable `record`s (JSON field order follows the record components).
+Base package `com.alexis.course.claude.springboot`, layered by package: `controller` (REST), `services`, `repositories`, `entities`, `models` (DTOs), `config`. `services`, `repositories` and `entities` currently hold only `package-info.java` placeholders; `models` has `UserDTO` and `MessageDTO`, immutable `record`s (JSON field order follows the record components). Both override `toString()` to return their JSON via a static Jackson 3 `JsonMapper` (`tools.jackson.databind`, not `com.fasterxml.jackson.databind`).
 
 Configuration is properties-only (`src/main/resources/application.properties`) and drives code across files:
 
