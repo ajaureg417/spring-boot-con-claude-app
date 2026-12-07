@@ -25,14 +25,14 @@ The machine has both Oracle JDK 21 (`C:\Program Files\Common Files\Oracle\Java\j
 
 ## Architecture
 
-Base package `com.alexis.course.claude.springboot`, layered by package: `controller` (REST), `services`, `repositories`, `entities`, `models` (DTOs), `config`. `services`, `repositories` and `entities` currently hold only `package-info.java` placeholders; `models` has the `User` record.
+Base package `com.alexis.course.claude.springboot`, layered by package: `controller` (REST), `services`, `repositories`, `entities`, `models` (DTOs), `config`. `services`, `repositories`, `entities` and `models` currently hold only `package-info.java` placeholders.
 
 Configuration is properties-only (`src/main/resources/application.properties`) and drives code across files:
 
 - **SpringDoc only documents `/api/**`** (`springdoc.paths-to-match`) within the base package — new REST controllers must be mapped under `/api/...` to appear in Swagger UI (`/swagger-ui.html` → `/swagger-ui/index.html`, spec at `/v3/api-docs`).
 - `config/OpenApiConfig` builds the `OpenAPI` bean from `app.openapi.title|description|version` properties; change API metadata there, not in code.
 - Controllers use `io.swagger.v3.oas.annotations` (`@Tag`, `@Operation`, `@Parameter`) for docs; `IndexController` is the reference example (`GET /api/v1/hello`, `GET /api/v1/user`).
-- Response bodies keep a fixed JSON field order: build them with `LinkedHashMap` (not `Map.of`) or records, and nest DTOs from `models` (e.g. `/user` returns `message`, `timestamp`, `user{nombre, apellido, email}`). `IndexControllerTest` asserts this order with regexes, so update it when a response shape changes.
+- Response bodies keep a fixed JSON field order: build them with `LinkedHashMap` (not `Map.of`, which has no order). Nested objects are immutable ordered maps (`Collections.unmodifiableSequencedMap` over a `LinkedHashMap`), not model classes: `/user` returns `message`, `timestamp`, `user{nombre, apellido, email}`. `IndexControllerTest` asserts this order with regexes, so update it when a response shape changes.
 - Actuator exposes `health, info, env, beans, mappings` under `/actuator`.
 - DevTools restart + LiveReload (port 35729) are enabled; static/templates changes don't trigger a restart.
 

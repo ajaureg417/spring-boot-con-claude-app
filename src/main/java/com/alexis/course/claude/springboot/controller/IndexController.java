@@ -1,12 +1,13 @@
 package com.alexis.course.claude.springboot.controller;
 
-import com.alexis.course.claude.springboot.models.User;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import java.time.LocalDateTime;
+import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.Map;
+import java.util.SequencedMap;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -39,10 +40,17 @@ public class IndexController {
 			@Parameter(description = "Nombre del usuario") @RequestParam String nombre,
 			@Parameter(description = "Apellido del usuario") @RequestParam String apellido,
 			@Parameter(description = "Email del usuario") @RequestParam String email) {
+		// Map inmutable que conserva el orden: nombre, apellido, email
+		SequencedMap<String, Object> userData = new LinkedHashMap<>();
+		userData.put("nombre", nombre);
+		userData.put("apellido", apellido);
+		userData.put("email", email);
+		Map<String, Object> user = Collections.unmodifiableSequencedMap(userData);
+
 		Map<String, Object> body = new LinkedHashMap<>();
 		body.put("message", "Datos del usuario obtenidos correctamente");
 		body.put("timestamp", LocalDateTime.now().toString());
-		body.put("user", new User(nombre, apellido, email));
+		body.put("user", user);
 		return body;
 	}
 
